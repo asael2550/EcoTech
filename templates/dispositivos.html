@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech Monitor - Dispositivos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚡ EcoTech Monitor</div>
+            <ul class="nav-links">
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/dispositivos">Dispositivos</a></li>
+                <li><a href="/agregar">Agregar</a></li>
+                <li><a href="/reporte">Reporte</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Mis Dispositivos</h1>
+
+        <div class="dispositivos-list">
+            <div class="dispositivo-item" style="font-weight: bold; background: #f5f5f5;">
+                <div>Dispositivo</div>
+                <div>Potencia</div>
+                <div>Uso Diario</div>
+                <div>Consumo/Costo</div>
+                <div>Nivel</div>
+                <div></div>
+            </div>
+            <div id="dispositivosContainer">
+                <!-- Los dispositivos se cargan dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

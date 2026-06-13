@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech Monitor - Reporte</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚡ EcoTech Monitor</div>
+            <ul class="nav-links">
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/dispositivos">Dispositivos</a></li>
+                <li><a href="/agregar">Agregar</a></li>
+                <li><a href="/reporte">Reporte</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="reporte-header">
+            <h1>Reporte de Ahorro Energético</h1>
+            <div class="ods-badge">🌍 ODS 7 - Energía Asequible y No Contaminante</div>
+        </div>
+
+        <!-- Métricas de ahorro -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">Consumo Mensual Actual</div>
+                <div class="metric-value">
+                    <span id="reporteConsumoMensual">0</span>
+                    <span class="metric-unit">kWh</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Costo Mensual</div>
+                <div class="metric-value">
+                    $<span id="reporteCostoMensual">0</span>
+                    <span class="metric-unit">MXN</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">CO₂ Equivalente</div>
+                <div class="metric-value">
+                    <span id="reporteCO2">0</span>
+                    <span class="metric-unit">kg</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Ahorro Potencial (10%)</div>
+                <div class="metric-value">
+                    <span id="ahorroPotencial">0</span>
+                    <span class="metric-unit">kWh</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impacto económico -->
+        <div class="chart-container">
+            <h2 class="chart-title">Proyección de Ahorro Anual</h2>
+            <div style="padding: 1rem 0;">
+                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">
+                    Si reduces tu consumo en un 10%, podrías ahorrar:
+                </p>
+                <p style="font-size: 2rem; font-weight: bold; color: #1B7A3E;">
+                    $<span id="ahorroEconomico">0</span> MXN al mes
+                </p>
+                <p style="color: #666; margin-top: 0.5rem;">
+                    Esto equivale a <strong id="ahorroAnual">0</strong> MXN al año
+                </p>
+            </div>
+        </div>
+
+        <!-- Recomendaciones personalizadas -->
+        <div class="recomendaciones">
+            <h2 class="chart-title">Recomendaciones Personalizadas</h2>
+            <div id="recomendaciones">
+                <!-- Se cargan dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Botón exportar -->
+        <div style="text-align: center; margin: 2rem 0;">
+            <button class="btn-exportar" onclick="exportarPDF()">
+                📄 Exportar Reporte en PDF
+            </button>
+        </div>
+
+        <div id="reporteContainer"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Calcular ahorro anual
+        async function actualizarAhorroAnual() {
+            const data = await cargarConsumo();
+            if (data) {
+                const ahorroMensual = data.consumo_mensual * 0.1 * 3.689;
+                document.getElementById('ahorroAnual').textContent = (ahorroMensual * 12).toFixed(2);
+            }
+        }
+        actualizarAhorroAnual();
+    </script>
+</body>
+</html>

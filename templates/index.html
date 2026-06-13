@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech Monitor - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚡ EcoTech Monitor</div>
+            <ul class="nav-links">
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/dispositivos">Dispositivos</a></li>
+                <li><a href="/agregar">Agregar</a></li>
+                <li><a href="/reporte">Reporte</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Dashboard de Consumo Energético</h1>
+
+        <div id="dashboardContent">
+            <!-- Alertas -->
+            <div id="alertContainer"></div>
+
+            <!-- Métricas principales -->
+            <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">Consumo Hoy</div>
+                <div class="metric-value">
+                    <span id="consumoDiario">0</span>
+                    <span class="metric-unit">kWh</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Consumo Mensual</div>
+                <div class="metric-value">
+                    <span id="consumoMensual">0</span>
+                    <span class="metric-unit">kWh</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Costo Mensual</div>
+                <div class="metric-value">
+                    $<span id="costoMensual">0</span>
+                    <span class="metric-unit">MXN</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">% del Límite</div>
+                <div class="metric-value">
+                    <span id="porcentajeLimite">0</span>
+                    <span class="metric-unit">%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfica semanal -->
+        <div class="chart-container">
+            <h2 class="chart-title">Consumo Semanal</h2>
+            <canvas id="consumoChart" height="80"></canvas>
+        </div>
+
+        <!-- Barra de progreso mensual -->
+        <div class="progress-container">
+            <h2 class="chart-title">Progreso Mensual (Límite: 250 kWh)</h2>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill">0%</div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
